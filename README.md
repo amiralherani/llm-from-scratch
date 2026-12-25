@@ -26,6 +26,7 @@
 | `lab/chapters/chNN/` | ملفات كل فصل ودفتره، وتمارينه الثمانية وإجاباتها (`EXERCISES_AR.md`)، وحلولها البرمجية (`solutions.py`) |
 | `lab/project/` | المشروع المتراكم: الحزمة `arabic_llm` التي تكبر فصلًا بعد فصل، واختباراتها وإعداداتها |
 | `lab/lab_check.py` | يفحص أن بيئتك جاهزة، وأن أمثلة كل فصل تعطي ما في الكتاب |
+| `weights/` | أوزان النماذج المدرّبة في الكتاب، للمساعدة فقط: لمن يريد أن يكمل فصلًا دون أن ينتظر تدريب ما قبله |
 | `docs/` | موقع الكتاب على GitHub Pages، بالعربية والإنجليزية |
 
 ## التشغيل
@@ -38,7 +39,7 @@ python lab_check.py
 
 الفصل الأول لا يحتاج إلا إلى Python 3.10 أو أحدث. ومن الفصل الثالث يحتاج إلى PyTorch، ويكفيه المعالج المركزي. وتفاصيل كل فصل في [`lab/README.md`](lab/README.md).
 
-البيانات والأوزان المدرّبة لا تُرفع إلى المستودع: يصنعها القارئ بتشغيل الفصول، كما يشرح الكتاب. والفصل 37 يجمعها كلها في سلسلة واحدة تعيد صنع النموذج النهائي من نصوص الويب الخام.
+البيانات لا تُرفع إلى المستودع: ينزّلها القارئ ويصنعها بتشغيل الفصول، كما يشرح الكتاب. وأوزان النماذج المدرّبة في [`weights/`](weights/README.md)، للمساعدة فقط. والفصل 37 يجمعها كلها في سلسلة واحدة تعيد صنع النموذج النهائي من نصوص الويب الخام.
 
 ## توثيق الكتاب في البحوث
 
@@ -57,14 +58,15 @@ A university textbook that builds a complete Arabic–English large language mod
 - `lab/chapters/chNN/` — each chapter's code and notebook, its eight exercises with answers (`EXERCISES_AR.md`, in Arabic), and programmatic solutions (`solutions.py`).
 - `lab/project/` — the cumulative `arabic_llm` package, its tests and configs.
 - `lab/lab_check.py` — checks your environment and that each chapter reproduces the book.
+- `weights/` — the book's trained weights, provided only as a convenience.
 - `docs/` — the book website (GitHub Pages), in Arabic and English.
 
-Run `python lab_check.py` from `lab/`. Chapter 1 needs only Python 3.10+; from chapter 3 on, PyTorch (CPU is enough). Datasets and trained weights are not stored here; readers create them by running the chapters.
+Run `python lab_check.py` from `lab/`. Chapter 1 needs only Python 3.10+; from chapter 3 on, PyTorch (CPU is enough). Datasets are not stored here; readers download and build them by running the chapters. Trained weights are in [`weights/`](weights/README.md), as a convenience only.
 
 **Citation.** Al-Herani, A. (2026). *LLM from Scratch: Building a Large Language Model, Byte by Byte* [in Arabic] (2nd ed.). Jerusalem: Dar Al-Jundi for Publishing and Distribution.
 
-## الحقوق / Rights
+## الرخصة / License
 
-© 2026 دار الجندي للنشر والتوزيع. جميع الحقوق محفوظة للناشر. انظر [`LICENSE`](LICENSE).
+شيفرة المختبر وأوزانه برخصة MIT: انظر [`LICENSE`](LICENSE). أما نص الكتاب فحقوقه محفوظة لدار الجندي للنشر والتوزيع.
 
-© 2026 Dar Al-Jundi for Publishing and Distribution. All rights reserved. See [`LICENSE`](LICENSE).
+The lab's code and weights are released under the MIT License; see [`LICENSE`](LICENSE). The text of the book is © 2026 Dar Al-Jundi for Publishing and Distribution, all rights reserved.

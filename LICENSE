@@ -1,12 +1,21 @@
-© 2026 Dar Al-Jundi for Publishing and Distribution — Jerusalem, Palestine.
-All rights reserved.
+MIT License
 
-This repository accompanies the book «صناعة النماذج اللغوية الكبيرة من الصفر»
-(LLM from Scratch: Building a Large Language Model, Byte by Byte) by Dr. Amir Al-Herani.
-Readers may download and run the code for personal study of the book.
-No part of this repository may be republished or redistributed without prior
-written permission from the publisher.
+Copyright (c) 2026 Amir Al-Herani
 
-© 2026 دار الجندي للنشر والتوزيع — القدس، فلسطين. جميع الحقوق محفوظة للناشر.
-يجوز للقارئ تنزيل الشيفرة وتشغيلها لدراسة الكتاب. ولا يجوز إعادة نشر أي جزء من هذا المستودع
-أو توزيعه دون إذن خطي مسبق من الناشر.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

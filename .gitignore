@@ -8,3 +8,6 @@ lab/project/logs/
 *.ckpt
 *.bin
 *.npy
+
+# الأوزان المساعدة تُرفع عمدًا
+!weights/**
