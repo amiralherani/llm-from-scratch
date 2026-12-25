@@ -23,7 +23,7 @@
 
 | المسار | ما فيه |
 |---|---|
-| `lab/chapters/chNN/` | ملفات كل فصل ودفتره، وتمارينه الثمانية وإجاباتها (`EXERCISES_AR.md`)، وحلولها البرمجية (`solutions.py`) |
+| `lab/chapters/chNN/` | ملفات كل فصل ودفتره، وتمارينه الثمانية وإجاباتها (`EXERCISES_AR.md`، وبالإنجليزية `EXERCISES_EN.md`)، وحلولها البرمجية (`solutions.py`) |
 | `lab/project/` | المشروع المتراكم: الحزمة `arabic_llm` التي تكبر فصلًا بعد فصل، واختباراتها وإعداداتها |
 | `lab/lab_check.py` | يفحص أن بيئتك جاهزة، وأن أمثلة كل فصل تعطي ما في الكتاب |
 | `weights/` | أوزان النماذج المدرّبة في الكتاب، للمساعدة فقط: لمن يريد أن يكمل فصلًا دون أن ينتظر تدريب ما قبله |
@@ -55,7 +55,7 @@ python lab_check.py
 
 A university textbook that builds a complete Arabic–English large language model from the first byte to a tuned model released with its own model card. The reader writes every piece by hand: the tokenizer, attention, the modern transformer (RMSNorm, RoPE, GQA, SwiGLU), pretraining on web text, instruction tuning, DPO and GRPO, statistical evaluation, and a generation engine with a key-value cache, quantization and speculative decoding, plus tool calling. Every number in the book was measured, on two machines. A QR code in the book leads to this repository.
 
-- `lab/chapters/chNN/` — each chapter's code and notebook, its eight exercises with answers (`EXERCISES_AR.md`, in Arabic), and programmatic solutions (`solutions.py`).
+- `lab/chapters/chNN/` — each chapter's code and notebook, its eight exercises with answers (`EXERCISES_EN.md` in English, `EXERCISES_AR.md` in Arabic), and programmatic solutions (`solutions.py`).
 - `lab/project/` — the cumulative `arabic_llm` package, its tests and configs.
 - `lab/lab_check.py` — checks your environment and that each chapter reproduces the book.
 - `weights/` — the book's trained weights, provided only as a convenience.
