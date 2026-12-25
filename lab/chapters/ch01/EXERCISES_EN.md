@@ -7,19 +7,19 @@ Eight exercises on three levels, with their answers at the end of the file. The 
 ## For understanding
 
 1. How many bytes do Hello, «مرحبا» ("hello" in Arabic) and 你好 each take in UTF-8? Work it out in your head, then check.
-2. What is the first rule the tokenizer learns from the two documents `["ab", "cd"]` with `min_frequency=1`? And why?
+2. What is the first rule the tokenizer learns from the two documents `["ab", "cd"]` with `min_frequency=1`? Why?
 3. What does it learn from `["a", "b"]` under the same condition?
 
 ## For practice
 
-4. A tokenizer learned from `["ab"] * 4 + ["bc"] * 3`. What is the encoding of `abc`? And what changes if you swap the counts 4 and 3?
+4. A tokenizer learned from `["ab"] * 4 + ["bc"] * 3`. What is the encoding of `abc`? What changes if you swap the counts 4 and 3?
 5. Repeat the experiment of Section 1.8 with a cap of 320, once with the two English sentences alone, and once with the two Arabic ones alone. How many tokens does each phrase need?
 6. Add to `texts` two sentences in a third language you know, then encode a new phrase in it before and after the addition. How many tokens did you save? You can also try this in the interactive tool.
 
 ## For challenge
 
-7. Rewrite `encode` with a single loop that passes over the rules in their order and applies each one once. Is the result always identical? And why?
-8. Prevent merges from crossing word boundaries, then repeat the experiment of Section 1.8 with a cap of 320. Did the number of tokens change? And which rules disappeared?
+7. Rewrite `encode` with a single loop that passes over the rules in their order and applies each one once. Is the result always identical? Why?
+8. Prevent merges from crossing word boundaries, then repeat the experiment of Section 1.8 with a cap of 320. Did the number of tokens change? Which rules disappeared?
 
 ## Answers
 
