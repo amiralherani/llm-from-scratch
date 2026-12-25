@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# البيانات والأوزان يصنعها القارئ بتشغيل الفصول
+lab/data/
+lab/project/logs/
+*.pt
+*.ckpt
+*.bin
+*.npy

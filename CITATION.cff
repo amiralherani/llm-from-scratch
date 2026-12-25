@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the book."
+title: "LLM from Scratch: Building a Large Language Model, Byte by Byte — companion lab"
+authors:
+  - family-names: "Al-Herani"
+    given-names: "Amir"
+repository-code: "https://github.com/amiralherani/llm-from-scratch"
+url: "https://amiralherani.github.io/llm-from-scratch/"
+preferred-citation:
+  type: book
+  title: "صناعة النماذج اللغوية الكبيرة من الصفر: من أول توكن إلى نموذج ذكاء اصطناعي يحادثك"
+  authors:
+    - family-names: "Al-Herani"
+      given-names: "Amir"
+  edition: "2"
+  year: 2026
+  publisher:
+    name: "Dar Al-Jundi for Publishing and Distribution"
+    city: "Jerusalem"
+  languages:
+    - ar

@@ -1,0 +1,7 @@
+# تسليم CH35 → CH36 — CLI وخدمة محلية محدودة
+- استبق خدمة محلية فوق المستودع، لا نشر عام أو أي وصول خارجي. نقطة الوزن CH28 GRPO التاريخية SHA الملف b45c65dcfa22110d801929eb63f02fe7384491b38f3845737f7c94271ab3e1a5، model SHA a6b0647be7ce7ef6c3bb426f076d626252180bcc3e5a4cfa0436eae4fd730ab5.
+- CH35: 31/31 fixture و11 دالة محلية، 6 final؛ 8/8 جلسات فعلية محفوظة، 0 tool/0 final/0 joint، 7 schema و1 json، 15 forward/575 موضعًا و37,888 B قمة KV؛ مرجع full-prefix 15/15 و1,071 موضعًا. سياق128 محدود؛ لا تعديل من نتائج test. لا قدرات وكيل ذاتية مثبتة.
+- CH36: نسخة طلب/رد API ثابتة versioned، parser صارم وحدود payload/concurrency/queue/context/new tokens، CLI مع مسار خدمة loopback محلي، لا تشغيل خارجي أو صلاحية غير موجودة، إخفاء أسرار/مخرجات مخزن، فصل المقاييس والزمن. نموذج مشترك مع تغيير eval مؤقتًا ليس thread-safe؛ worker مفرد أو نماذج منفصلة أو قفل واضح.
+- اختبر batching بوضوح: تجميع الطلبات في قائمة/جدولة تسلسلية ليس batched tensor فعليًا. إن أضفت batching حقيقيًا فثبت padding/mask/position semantics وparity؛ وإلا صرح بحد التنفيذ. افصل زمن model loading وprefill/decode/queue.
+- لا تزعم مهلة جدارية عبر future.cancel() وحده؛ إذا كان المطلوب قطع عملية عالقة فعليًا استخدم worker process مع terminate/join وإعادة بناء الحالة، واختبر انتهاء المهلة بfixture محلي محدد. هذه ليست خدمة إنتاجية أو مصادقة/عزل شامل. لا أداة شبكة أو shell أو ملفات عمومية.
+- لا إعادة تدريب أو اختيار نموذج من holdout مستهلك. الاختبار الإجرائي لا يثبت جودة النموذج. مراجع artifacts/ch35* وdocs/CH35_TOOL_CALLING_CONTRACT_AR.md وdocs/CH35_TOOL_AGENT_CARD_AR.md.

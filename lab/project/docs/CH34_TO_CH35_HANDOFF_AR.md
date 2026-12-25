@@ -1,0 +1,6 @@
+# تسليم CH34 → CH35 — استدعاء الأدوات الآمن
+- حافظ على المستودع وبصمات CH34. تسليم CH28 GRPO تاريخي لا اختيار من المجموعة: SHA الملف b45c65dcfa22110d801929eb63f02fe7384491b38f3845737f7c94271ab3e1a5، model SHA a6b0647be7ce7ef6c3bb426f076d626252180bcc3e5a4cfa0436eae4fd730ab5.
+- CH34: 144/144 سجلًا، 48/48 مقطعًا، صفر صحيح، 141 invalid، 2 incorrect، 1 incomplete. PPL base 173.35، SFT 256.04، DPO 250.16، GRPO 884.49، INT8 889.97، INT4 1036.27. 22/24 مخرجات GRPO/INT8/INT4 فارغة. لا ادعاء جودة أو قدرة موثوقة على استدعاء الأدوات، ولا معايرة من heldout المستهلك.
+- CH35: Tool schema versioned، parser JSON صارم دون eval/exec، رفض مفاتيح مكررة/زائدة، حدود size/depth، أسماء أدوات allowlist، التحقق من الأنواع والمدى، تنفيذ دوال محلية محددة دون أثر خارجي، سجل طلب/رد، حدود التنفيذ والميزانية. لا shell أو شبكات أو وصول مسار حر، فصل policy عن النموذج. اختبارات adversarial اصطناعية وdeterministic golden، لا تظاهر بنجاح النموذج إذا خرج EOS أو نص غير صالح.
+- افصل التنفيذ عن generation: fixtures لإثبات سلامة validator، ثم طلبات فعلية جديدة محدودة مع GRPO وتسجيل الإخفاقات، دون إصلاح الخرج أو تدريب/اختيار من test. لا ادعاء أمان شامل. المهلات الجدارية والخدمة CH36.
+- مراجع artifacts/ch34_report.json، ch34_task_runs.jsonl، ch34_text_runs.jsonl، ch34_summary.csv، ch34_full_prefix_oracle.json، ch34_benchmark.json، ch34_qa.json، docs/CH34_EVALUATION_CONTRACT_AR.md.
