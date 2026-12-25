@@ -1,6 +1,6 @@
 # Chapter 2 Exercises: Data We Can Trust
 
-*From the book «صناعة النماذج اللغوية الكبيرة من الصفر» (LLM from Scratch), second edition*
+*From the book LLM from Scratch, second edition*
 
 Eight exercises on three levels, with their answers at the end of the file. The programmatic solutions to the practice and challenge exercises are in `solutions.py` in this folder: `python solutions.py` from the `lab/chapters/ch02` folder. The numbers in the answers were measured on two machines, and may differ slightly on yours.
 
@@ -30,4 +30,4 @@ Eight exercises on three levels, with their answers at the end of the file. The 
 5. Yes: 58, 7 and 7 for each language, whatever the seed, because the stratified split takes a fixed number from each stratum. What changes is which documents fall in each split.
 6. Spanish becomes 1.89 and French 1.93, after 1.22 and 1.24 with the six languages. They were absent from the data, so they lost, as happened to Hindi in Chapter 1. They lost more here than with the project tokenizer (1.52 and 1.60), even though this tokenizer learned from the same legal text. We do not know the reason from this experiment alone. One possible explanation is that a thousand rules from a short text go to its whole English words, so nothing is left that Spanish and French share. You must test this explanation before you believe it.
 7. See `split_report` in `lab/chapters/ch02/solutions.py`. On the simple split it raises: "val: ar has 1 documents, need 5".
-8. They did not change: 1,438 tokens in both cases. The normalization changed only one document, in the training split, and it neither added a character nor removed one: it reordered the shadda and the kasra (two Arabic diacritics) in the word «تعلِّم» ("learn"). The shadda had been written before the kasra, and the NFC form puts the kasra first. The word on the screen is one, and its bytes differ. The result does not mean that normalization has no effect, but that our corpus hardly needs it. It reminds you that normalization changes things you do not see.
+8. They did not change: 1,438 tokens in both cases. The normalization changed only one document, in the training split, and it neither added a character nor removed one: it reordered the shadda and the kasra (two Arabic diacritics) in the word *ta'allim* ("learn"). The shadda had been written before the kasra, and the NFC form puts the kasra first. The word on the screen is one, and its bytes differ. The result does not mean that normalization has no effect, but that our corpus hardly needs it. It reminds you that normalization changes things you do not see.

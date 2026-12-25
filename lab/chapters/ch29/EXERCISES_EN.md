@@ -1,12 +1,12 @@
 # Chapter 29 Exercises: Evaluating Post-Training
 
-*From the book «صناعة النماذج اللغوية الكبيرة من الصفر» (LLM from Scratch), second edition*
+*From the book LLM from Scratch, second edition*
 
 Eight exercises on three levels, with their answers at the end of the file. The programmatic solutions to the practice and challenge exercises are in `solutions.py` in this folder: `python solutions.py` from the `lab/chapters/ch29` folder. The numbers in the answers were measured on two machines, and may differ slightly on yours.
 
 ## For understanding
 
-1. Why are «اكتب هذه الكلمة: قمر» ("write this word: moon") and «ترجم: قمر» ("translate: moon") not counted as two independent questions, even though they are two different tasks?
+1. Why are *uktub hadhihi al-kalima: qamar* ("write this word: moon") and *tarjim: qamar* ("translate: moon") not counted as two independent questions, even though they are two different tasks?
 2. Compute by hand the sign test's value for 5 wins and 0 losses. For 6 wins and 1 loss. Which is stronger evidence?
 3. You trained ten methods, measured them on validation, and chose the highest. Why is its number on validation higher than its truth? How do you know its truth?
 
@@ -23,7 +23,7 @@ Eight exercises on three levels, with their answers at the end of the file. The 
 
 ## Answers
 
-1. Because they are about the same word. A model that did not see «قمر» ("moon") in training knows neither how to copy it nor how to translate it, and one that memorized it usually knows both. The result of one tells us a great deal about the result of the other. That is why Chapter 24 put them in one group, and in one split.
+1. Because they are about the same word. A model that did not see *qamar* ("moon") in training knows neither how to copy it nor how to translate it, and one that memorized it usually knows both. The result of one tells us a great deal about the result of the other. That is why Chapter 24 put them in one group, and in one split.
 
 2. 5 wins and 0 losses: n = 5, and the tail is the probability of 0 losses, that is, 1 in 32, so the value is 2 × 1/32 = 0.0625. 6 wins and 1 loss: n = 7, and the tail is (1 + 7) of 128, so the value is 2 × 8/128 = 0.125. Five questions all in one direction are stronger evidence than six against one, even though the net difference in both is five. Neither of them is usually enough.
 

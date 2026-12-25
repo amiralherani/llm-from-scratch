@@ -1,6 +1,6 @@
 # Chapter 15 Exercises: The Gated Feed-Forward Network (SwiGLU)
 
-*From the book «صناعة النماذج اللغوية الكبيرة من الصفر» (LLM from Scratch), second edition*
+*From the book LLM from Scratch, second edition*
 
 Eight exercises on three levels, with their answers at the end of the file. The programmatic solutions to the practice and challenge exercises are in `solutions.py` in this folder: `python solutions.py` from the `lab/chapters/ch15` folder. The numbers in the answers were measured on two machines, and may differ slightly on yours.
 

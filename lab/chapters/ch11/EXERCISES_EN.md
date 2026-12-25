@@ -1,6 +1,6 @@
 # Chapter 11 Exercises: Real Training
 
-*From the book «صناعة النماذج اللغوية الكبيرة من الصفر» (LLM from Scratch), second edition*
+*From the book LLM from Scratch, second edition*
 
 Eight exercises on three levels, with their answers at the end of the file. The programmatic solutions to the practice and challenge exercises are in `solutions.py` in this folder: `python solutions.py` from the `lab/chapters/ch11` folder. The numbers in the answers were measured on two machines, and may differ slightly on yours.
 
@@ -30,4 +30,4 @@ Eight exercises on three levels, with their answers at the end of the file. The 
 5. It does not change: the best epoch is 7 and the loss 4.50. The reason is in AdamW: it divides each parameter's step by the size of its recent gradients, so if we shrink the whole gradient by a ratio, the step changes little. Clipping here is insurance for larger models and longer training, in which gradients much larger than 1 appear, not a remedy for a problem we saw.
 6. Shrinking the position table alone, the best validation loss fell to 4.57, close to the whole small initialization (4.50). Shrinking the token table alone, it worsened to 5.04. So what matters here is the ratio of the two tables: when the position embedding is large relative to the token embedding, it covers up the token's identity.
 7. The transformer: 4.49 in Arabic and 4.51 in English. The bigram model: 5.14 in Arabic and 4.90 in English. The transformer improved more in Arabic (0.65 against 0.39), until the two languages became close. The likely reason is that an Arabic word splits into more tokens, so the last token alone knows less about it, and context helps more.
-8. The Arabic sentence «يتعلم النموذج من البيانات.» ("The model learns from data."): 3.86 in its order and 5.35 reversed. The English "The model learns from data.": 3.62 and 4.83. The model knows something about the order of words, not about the words alone.
+8. The Arabic sentence *yata'allam al-namudhaj min al-bayanat.* ("The model learns from data."): 3.86 in its order and 5.35 reversed. The English "The model learns from data.": 3.62 and 4.83. The model knows something about the order of words, not about the words alone.
