@@ -1215,3 +1215,57 @@ else:
         (f40 / "a.txt").write_text("2", encoding="utf-8")
         assert ch40r.verify(f40) == ["a.txt"]
     print("OK: مختبر الفصل الأربعين جاهز")
+
+# الفصل الحادي والأربعون: العدّ، والخطوات، والقطع المكافئ، والقانون
+try:
+    import torch
+except ImportError:
+    print("تخطّينا الفصل الحادي والأربعين: ثبّت PyTorch كما في القسم 3.1")
+else:
+    sys.path.insert(0, str(ROOT / "chapters/ch41"))
+    import scaling as ch41s
+
+    assert ch41s.per_token(ch41s.shape(64)) == 222016
+    assert ch41s.per_token(ch41s.shape(ch41s.BIG)) == 988288
+    assert ch41s.steps_for(ch41s.shape(64), 1e12) == 367
+    x41, y41 = ch41s.vertex([(0, 1.0), (1, 0.0), (3, 4.0)])
+    assert abs(x41 - 1) < 1e-9 and abs(y41) < 1e-9
+    A41, k41 = ch41s.power_law([(10.0, 20.0), (100.0, 200.0), (1000.0, 2000.0)])
+    assert abs(k41 - 1) < 1e-9 and abs(A41 - 2) < 1e-9
+    edge41 = [{"N": n, "loss": l} for n, l in ((1, 3.0), (2, 2.0), (4, 1.0))]
+    try:
+        ch41s.optimum(edge41)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("optimum قبلت صفًا أدناه على طرفه")
+    print("OK: مختبر الفصل الحادي والأربعين جاهز")
+
+# الفصل الثاني والأربعون: عمليتان تتبادلان الأعداد، والجمع الحلقي، وقسمة الطبقة
+try:
+    import torch
+except ImportError:
+    print("تخطّينا الفصل الثاني والأربعين: ثبّت PyTorch كما في القسم 3.1")
+else:
+    import subprocess   # في برنامج منفصل: العمليات الجديدة لا تستورد هذا الملف
+    ch42 = subprocess.run([sys.executable, "distributed.py", "--check"],
+                          cwd=ROOT / "chapters/ch42")
+    assert ch42.returncode == 0
+    print("OK: مختبر الفصل الثاني والأربعين جاهز")
+
+# الملحق ب: ترتيب الأزواج، والأسماء، وجدول البايتات. والأوزان إن نزّلتها
+try:
+    import torch
+except ImportError:
+    print("تخطّينا الملحق ب: ثبّت PyTorch كما في القسم 3.1")
+else:
+    sys.path.insert(0, str(ROOT / "chapters/appb"))
+    import open_model as appb
+
+    assert appb.interleave(torch.arange(8.0).reshape(8, 1), 8).flatten().tolist() == \
+        [0.0, 4.0, 1.0, 5.0, 2.0, 6.0, 3.0, 7.0]
+    assert appb.our_name("model.layers.3.self_attn.q_norm.weight") == "blocks.3.attn.q_norm.weight"
+    assert len(set(appb.bytes_to_unicode().values())) == 256
+    if (appb.HERE / "config.json").exists():
+        assert appb.config()["d_h"] == 128
+    print("OK: مختبر الملحق ب جاهز")
