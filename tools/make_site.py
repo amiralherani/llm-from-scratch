@@ -9,11 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/amiralherani/llm-from-scratch"
 MATH = "https://amiralherani.github.io/math-ai-labs/"
 
-AR_TITLES = """كيف يقرأ الحاسوب النص؟|بيانات نثق بها|من المعرّفات إلى المتجهات|خريطة النموذج قبل بنائه|أول نموذج لغوي|التطبيع|الانتباه|الانتباه السببي متعدد الرؤوس|التغذية الأمامية|أول محوّل لغوي كامل|التدريب الحقيقي|RMSNorm، والتطبيع قبل الجمع أم بعده|ترميز المواضع بالدوران (RoPE)|الانتباه بالاستعلامات المجمّعة (GQA)|التغذية الأمامية ذات البوابة (SwiGLU)|النموذج الحديث كاملًا|الانتباه السريع|محرك بيانات التدريب|عملية التعلّم|الدقة المختلطة وتراكم التدرّجات|حفظ التدريب واستئنافه|مراقبة التدريب|التدريب المسبق الكامل من الصفر|صيغة المحادثة وبيانات التعليمات|الضبط بالتعليمات|المواءمة بالتفضيلات (DPO)|المكافآت القابلة للتحقق|GRPO|تقييم ما بعد التدريب|محرك التوليد|ذاكرة المفاتيح والقيم|التكميم|فك الترميز التخميني|منظومة التقييم|استدعاء الأدوات|محرك التشغيل|السلسلة الكاملة|التدريب المسبق الختامي|الضبط والتقييم المقارن|ولادة النموذج النهائي""".split("|")
-EN_TITLES = """How Does a Computer Read Text?|Data We Can Trust|From IDs to Vectors|A Map of the Model Before We Build It|A First Language Model|Normalization|Attention|Causal Multi-Head Attention|The Feed-Forward Network|A First Complete Transformer|Real Training|RMSNorm, and Normalizing Before or After the Sum|Rotary Position Embedding (RoPE)|Grouped-Query Attention (GQA)|The Gated Feed-Forward Network (SwiGLU)|The Complete Modern Model|Fast Attention|The Training Data Engine|The Learning Process|Mixed Precision and Gradient Accumulation|Saving and Resuming Training|Monitoring Training|Full Pretraining from Scratch|The Chat Format and Instruction Data|Instruction Tuning|Preference Alignment (DPO)|Verifiable Rewards|GRPO|Post-Training Evaluation|The Generation Engine|The Key-Value Cache|Quantization|Speculative Decoding|The Evaluation Suite|Tool Calling|The Serving Engine|The Full Pipeline|The Final Pretraining|Comparative Tuning and Evaluation|The Birth of the Final Model""".split("|")
-assert len(AR_TITLES) == len(EN_TITLES) == 40
+AR_TITLES = """كيف يقرأ الحاسوب النص؟|بيانات نثق بها|من المعرّفات إلى المتجهات|خريطة النموذج قبل بنائه|أول نموذج لغوي|التطبيع|الانتباه|الانتباه السببي متعدد الرؤوس|التغذية الأمامية|أول محوّل لغوي كامل|التدريب الحقيقي|RMSNorm، والتطبيع قبل الجمع أم بعده|ترميز المواضع بالدوران (RoPE)|الانتباه بالاستعلامات المجمّعة (GQA)|التغذية الأمامية ذات البوابة (SwiGLU)|النموذج الحديث كاملًا|الانتباه السريع|محرك بيانات التدريب|عملية التعلّم|الدقة المختلطة وتراكم التدرّجات|حفظ التدريب واستئنافه|مراقبة التدريب|التدريب المسبق الكامل من الصفر|صيغة المحادثة وبيانات التعليمات|الضبط بالتعليمات|المواءمة بالتفضيلات (DPO)|المكافآت القابلة للتحقق|GRPO|تقييم ما بعد التدريب|محرك التوليد|ذاكرة المفاتيح والقيم|التكميم|فك الترميز التخميني|منظومة التقييم|استدعاء الأدوات|محرك التشغيل|السلسلة الكاملة|التدريب المسبق الختامي|الضبط والتقييم المقارن|ولادة النموذج النهائي|قوانين التوسع على جهازك|التدريب الموزّع بأيدينا""".split("|")
+EN_TITLES = """How Does a Computer Read Text?|Data We Can Trust|From IDs to Vectors|A Map of the Model Before We Build It|A First Language Model|Normalization|Attention|Causal Multi-Head Attention|The Feed-Forward Network|A First Complete Transformer|Real Training|RMSNorm, and Normalizing Before or After the Sum|Rotary Position Embedding (RoPE)|Grouped-Query Attention (GQA)|The Gated Feed-Forward Network (SwiGLU)|The Complete Modern Model|Fast Attention|The Training Data Engine|The Learning Process|Mixed Precision and Gradient Accumulation|Saving and Resuming Training|Monitoring Training|Full Pretraining from Scratch|The Chat Format and Instruction Data|Instruction Tuning|Preference Alignment (DPO)|Verifiable Rewards|GRPO|Post-Training Evaluation|The Generation Engine|The Key-Value Cache|Quantization|Speculative Decoding|The Evaluation Suite|Tool Calling|The Serving Engine|The Full Pipeline|The Final Pretraining|Comparative Tuning and Evaluation|The Birth of the Final Model|Scaling Laws on Your Machine|Distributed Training by Hand""".split("|")
+assert len(AR_TITLES) == len(EN_TITLES) == 42
 
-STAGES = [(1, 11), (12, 17), (18, 23), (24, 29), (30, 36), (37, 40)]
+STAGES = [(1, 11), (12, 17), (18, 23), (24, 29), (30, 36), (37, 40), (41, 42)]
 
 T = {
 "ar": dict(
@@ -27,20 +27,20 @@ T = {
     sub="من أول توكن إلى نموذج ذكاء اصطناعي يحادثك",
     lede="كتاب جامعي يبني نموذجًا لغويًا كبيرًا كاملًا بالعربية والإنجليزية، من أول بايت حتى نموذج مضبوط يُطلق ببطاقته. كل قطعة يكتبها القارئ بيده: المُجزِّئ، والانتباه، والمحوّل الحديث، والتدريب المسبق على نصوص الويب، والضبط بالتعليمات، والمواءمة بالتفضيلات، والتقييم الإحصائي، ومحرك التوليد. وكل رقم في الكتاب مقيس فعلًا، على جهازين.",
     btn_repo="المستودع على GitHub", btn_lab="ابدأ المختبر",
-    stats=[("40", "فصلًا"), ("728", "صفحة"), ("76", "شكلًا"), ("320", "تمرينًا بإجاباته"), ("79", "مرجعًا"), ("1.25", "مليون مَعلَمة في النموذج النهائي")],
+    stats=[("42", "فصلًا"), ("774", "صفحة"), ("79", "شكلًا"), ("344", "تمرينًا بإجاباته"), ("85", "مرجعًا"), ("1.25", "مليون مَعلَمة في النموذج النهائي")],
     why_h="ما الذي يميّز الكتاب",
     why=[("يُبنى ولا يُوصف", "لا مكتبة جاهزة تخفي القطعة التي ندرسها. نكتب كل جزء من النموذج، ثم نقارنه بنسخة PyTorch، ولا ننتقل حتى يتطابقا."),
          ("كل رقم مقيس على جهازين", "شُغّلت أمثلة الكتاب كلها على خادم سحابي وعلى حاسوب Windows عادي. وحين يختلف الجهازان، نقول لماذا، ونتعلم من الفرق."),
          ("مصطلح بلغتين", "لكل فصل مربع بمصطلحاته بالعربية والإنجليزية، كما سيسمعها الطالب في المحاضرات ويقرؤها في الأبحاث، ومسرد كامل بالاتجاهين."),
          ("صراحة في النتائج", "نكتب خطة القياس قبل التجربة، ونفصل التحسن الحقيقي عن أثر البذرة باختبارات إحصائية ومجالات ثقة، ونذكر ما لم ينجح."),
          ("سلسلة تعاد بأمر واحد", "الفصول الأخيرة تجمع كل ما سبق في سلسلة واحدة تبصم مدخلاتها، فتعيد صنع النموذج النهائي من نصوص الويب الخام، وتطلقه ببطاقة وبصمات."),
-         ("مختبر لكل فصل", "شيفرة كل مثال، ودفتر لكل فصل، و320 تمرينًا على ثلاثة مستويات، بإجاباتها وحلولها البرمجية، في هذا المستودع.")],
-    ch_h="الفصول الأربعون", ch_word="الفصل",
-    stage_names=["من النص إلى أول محوّل", "النموذج الحديث", "التدريب المسبق", "ما بعد التدريب", "التوليد والتشغيل", "السلسلة الكاملة"],
-    stage_out=["نموذج صغير كامل تدرّبه وتقيسه", "القطع التي تُبنى بها النماذج الكبيرة اليوم", "نموذج تعلّم من نصوص الويب بالعربية والإنجليزية", "نموذج يجيب، وطريقة لقياس هل تحسّن", "محرك يولّد بسرعة ويخدم طلبات كثيرة", "نموذج نهائي مُطلق، يُعاد صنعه بأمر واحد"],
-    extra="ويتلو الفصل الأربعين قسمان: «ما لم نبنه، ومن أين تبدأ»، و«حدود النماذج، واستعمالها بمسؤولية». ثم ملحق بعناصر Python، ومسرد للمصطلحات، و79 مرجعًا.",
+         ("مختبر لكل فصل", "شيفرة كل مثال، ودفتر لكل فصل، و344 تمرينًا على ثلاثة مستويات، بإجاباتها وحلولها البرمجية، في هذا المستودع.")],
+    ch_h="الفصول الاثنان والأربعون", ch_word="الفصل",
+    stage_names=["من النص إلى أول محوّل", "النموذج الحديث", "التدريب المسبق", "ما بعد التدريب", "التوليد والتشغيل", "السلسلة الكاملة", "نحو الحجم الحقيقي"],
+    stage_out=["نموذج صغير كامل تدرّبه وتقيسه", "القطع التي تُبنى بها النماذج الكبيرة اليوم", "نموذج تعلّم من نصوص الويب بالعربية والإنجليزية", "نموذج يجيب، وطريقة لقياس هل تحسّن", "محرك يولّد بسرعة ويخدم طلبات كثيرة", "نموذج نهائي مُطلق، يُعاد صنعه بأمر واحد", "قوانين توسع تقيسها بنفسك، وتدريب موزّع تبنيه بيدك"],
+    extra="ويتلو الفصل الثاني والأربعين قسمان: «ما لم نبنه، ومن أين تبدأ»، و«حدود النماذج، واستعمالها بمسؤولية». ثم ملحقان: عناصر Python، و«شيفرتك على نموذج مفتوح حقيقي» بأوزان Qwen3-0.6B. ثم مسرد للمصطلحات، و85 مرجعًا.",
     paths_h="ثلاث طرق لقراءة الكتاب",
-    paths=[("المسار الكامل", "الفصول من 1 إلى 40 بالترتيب، وتمارين كل فصل بعده."),
+    paths=[("المسار الكامل", "الفصول من 1 إلى 42 بالترتيب، وتمارين كل فصل بعده."),
            ("مسار المقرر الجامعي", "فصل دراسي من نحو أربعة عشر أسبوعًا: الفصول 1 إلى 11، و16، و19 إلى 25، و30، و34، و38 إلى 40 في القاعة، والباقي قراءة ذاتية."),
            ("المسار السريع", "لمن يعرف Python وأساسيات الشبكات العصبية: الفصول 1، و4، و10، و11، و16، و23، و24، و25، و30، ثم 37 إلى 40.")],
     fig_h="من أشكال الكتاب",
@@ -78,20 +78,20 @@ T = {
     sub="Building a Large Language Model, Byte by Byte",
     lede="A university textbook, written in Arabic, that builds a complete Arabic–English large language model from the first byte to a tuned model released with its own card. The reader writes every piece by hand: the tokenizer, attention, the modern transformer, pretraining on web text, instruction tuning, preference alignment, statistical evaluation, and the generation engine. Every number in the book was actually measured, on two machines.",
     btn_repo="Repository on GitHub", btn_lab="Start the lab",
-    stats=[("40", "chapters"), ("728", "pages"), ("76", "figures"), ("320", "exercises with answers"), ("79", "references"), ("1.25M", "parameters in the final model")],
+    stats=[("42", "chapters"), ("774", "pages"), ("79", "figures"), ("344", "exercises with answers"), ("85", "references"), ("1.25M", "parameters in the final model")],
     why_h="What sets the book apart",
     why=[("Built, not described", "No ready-made library hides the part under study. We write each component, compare it with PyTorch's, and move on only when they agree."),
          ("Every number measured on two machines", "All examples were run on a cloud server and on an ordinary Windows PC. When the machines disagree, the book says why and learns from the difference."),
          ("Terms in two languages", "Each chapter opens with its terms in Arabic and English, as students will hear them in lectures and read them in papers, and the book ends with a two-way glossary."),
          ("Honest results", "Measurement plans are written before experiments; real gains are separated from seed noise with significance tests and confidence intervals; what did not work is reported."),
          ("One command rebuilds everything", "The last chapters assemble a fingerprinted pipeline that rebuilds the final model from raw web text and releases it with a model card and checksums."),
-         ("A lab for every chapter", "Code for every example, a notebook per chapter, and 320 exercises on three levels with answers and programmatic solutions, all in this repository.")],
-    ch_h="The forty chapters", ch_word="Chapter",
-    stage_names=["From text to a first transformer", "The modern model", "Pretraining", "Post-training", "Generation and serving", "The full pipeline"],
-    stage_out=["A small, complete model you train and measure", "The components today's large models are built from", "A model that learned from Arabic and English web text", "A model that answers, and a way to tell whether it improved", "An engine that generates fast and serves many requests", "A released final model, rebuilt by one command"],
-    extra="Chapter 40 is followed by two short sections, \u201cWhat we did not build, and where to start\u201d and \u201cThe limits of models, and using them responsibly\u201d, then an appendix on Python, a glossary, and 79 references.",
+         ("A lab for every chapter", "Code for every example, a notebook per chapter, and 344 exercises on three levels with answers and programmatic solutions, all in this repository.")],
+    ch_h="The forty-two chapters", ch_word="Chapter",
+    stage_names=["From text to a first transformer", "The modern model", "Pretraining", "Post-training", "Generation and serving", "The full pipeline", "Toward real scale"],
+    stage_out=["A small, complete model you train and measure", "The components today's large models are built from", "A model that learned from Arabic and English web text", "A model that answers, and a way to tell whether it improved", "An engine that generates fast and serves many requests", "A released final model, rebuilt by one command", "Scaling laws you measure yourself, and distributed training you build by hand"],
+    extra="Chapter 42 is followed by two short sections, \u201cWhat we did not build, and where to start\u201d and \u201cThe limits of models, and using them responsibly\u201d, then two appendices: Python, and \u201cYour code on a real open model\u201d with the weights of Qwen3-0.6B. Then a glossary, and 85 references.",
     paths_h="Three ways to read the book",
-    paths=[("The full path", "Chapters 1 to 40 in order, with each chapter's exercises after it."),
+    paths=[("The full path", "Chapters 1 to 42 in order, with each chapter's exercises after it."),
            ("The university course", "A semester of about fourteen weeks: chapters 1\u201311, 16, 19\u201325, 30, 34 and 38\u201340 in class, the rest as self-study."),
            ("The fast path", "For readers who know Python and neural-network basics: chapters 1, 4, 10, 11, 16, 23, 24, 25, 30, then 37\u201340.")],
     fig_h="Figures from the book",
